@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  --color-paper: #f3efe4;
+  --color-card: #fbf7f0;
+  --color-sheet: #fffdf8;
+  --color-ink: #1c1914;
+  --color-muted: #6b645a;
+  --color-line: #e0d6c6;
+  --color-navy: #1b3a4b;
+  --color-navy-soft: #e6eef2;
+  --color-rescue: #8f2d2d;
+  --color-rescue-soft: #f8e8e4;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--color-navy-soft);
+    color: var(--color-ink);
+  }
+}
+
+@utility control {
+  min-height: 2.75rem;
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-line);
+  background: var(--color-card);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.95rem;
+  color: var(--color-ink);
+  outline: none;
+}
+@utility control-focus {
+  &:focus {
+    border-color: var(--color-navy);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-navy) 20%, transparent);
+  }
+}
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+.report-table th,
+.report-table td {
+  border: 1px solid var(--color-ink);
+  padding: 0.3rem 0.4rem;
+  vertical-align: top;
+  text-align: left;
+}
+.report-table th {
+  font-weight: 600;
+  text-align: center;
+  background: var(--color-paper);
+}
+.dar + .dar {
+  margin-top: 0.35rem;
+  border-top: 1px solid var(--color-ink);
+  padding-top: 0.35rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+  }
+  .sheet {
+    border: none !important;
+    max-width: none !important;
+  }
+  .itinerary-break {
+    break-before: page;
+  }
+  .keep {
+    break-inside: avoid;
+  }
+  @page {
+    size: portrait;
+    margin: 10mm;
+  }
+}

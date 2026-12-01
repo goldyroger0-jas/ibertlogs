@@ -1,0 +1,457 @@
+/** Entries transcribed from the IBERT accomplishment report for October 24–November 25, 2026. */
+
+export const IMPORT_KEY = "accomplishment-2026-10-24-2026-11-25";
+
+const FILED = "2026-11-01";
+const NOTE =
+  "Day not written on the case sheet. Filed on November 1 so it still appears in this report, the fourth quarter, and the year. Change the date if you know the day.";
+
+export type CaseSeed = {
+  key: string;
+  case_date: string;
+  date_note: string;
+  patient_name: string;
+  address: string;
+  age: string;
+  sex: "M" | "F";
+  place_visited: string;
+  focus: string;
+  data_text: string;
+  action_text: string;
+  response_text: string;
+  history_text: string;
+};
+
+function undated(partial: Omit<CaseSeed, "case_date" | "date_note">): CaseSeed {
+  return { ...partial, case_date: FILED, date_note: NOTE };
+}
+
+export const CASE_SEEDS: CaseSeed[] = [
+  undated({
+    key: "case-01",
+    patient_name: "GAYO, ZETSU KILLUA",
+    address: "Purok 27",
+    age: "5",
+    sex: "M",
+    place_visited: "BGHMC La Paz",
+    focus: "Safe Transport",
+    data_text: "Received a request for transport on a deceased patient",
+    action_text: "Fetched from BGHMC to La Paz Funeral Homes",
+    response_text: "Deceased safely arrived at La Paz Funeral Homes",
+    history_text: "",
+  }),
+  undated({
+    key: "case-02",
+    patient_name: "SERDAN, WILFRED",
+    address: "Purok 22",
+    age: "59",
+    sex: "M",
+    place_visited: "Purok 19",
+    focus: "MVA",
+    data_text:
+      "Received a report regarding an MVA @ Purok 19 San Carlos Heights\nAbrasion on R knee\nVital signs as follows\n+ BP – 130/80 mmHg\n+ PR – 93 bpm\n+ RR – 21\n+ SpO2 – 96%",
+    action_text: "Assessed patients LOC\nTook vital signs\nWound care done",
+    response_text: "Receptive to first aid",
+    history_text: "",
+  }),
+  undated({
+    key: "case-03",
+    patient_name: "TALLOY, FLORENDO PONJO",
+    address: "Purok 24",
+    age: "58",
+    sex: "M",
+    place_visited: "Purok 24 BeGH",
+    focus: "Safe Transport",
+    data_text:
+      "08:20 AM: Received a request for transport to and from Purok 24 and BeGH\nScheduled for follow-up\nVital signs as follows:\n+ BP – 120/80 mmHg\n+ PR – 71 bpm\n+ SpO2 – 97%\nIntact NGT",
+    action_text: "Assessed patient: Vital signs taken\nSafe spine boarding performed\nAssisted into Transport vehicle",
+    response_text:
+      "09:05 AM: Safely Transported to BeGH – OPD\n03:10 PM: Fetched from BeGH to Purok 24: safe spine boarding performed; safely arrived @ Purok 24 @ 03:55 PM",
+    history_text: "",
+  }),
+  {
+    key: "case-04",
+    case_date: "2026-10-29",
+    date_note: "Date matched to the itinerary: Barangay Hall to Purok 7 to BGHMC, 7:37 am.",
+    patient_name: "GARCIA, JOSEPH",
+    address: "Purok 7",
+    age: "50",
+    sex: "M",
+    place_visited: "Purok 7 BGHMC – Cancer Center",
+    focus: "Safe Transport",
+    data_text:
+      "07:43 AM – Received a request for transport from Purok 7 to BGHMC-Cancer Center\nScheduled for Chemotherapy",
+    action_text: "Assessed patient\nSecured Patient into a chair\nAssisted patient into transport vehicle",
+    response_text: "08:20 PM – Safely transported patient to BGHMC – Cancer Center",
+    history_text: "",
+  },
+  {
+    key: "case-05",
+    case_date: "2026-11-03",
+    date_note: "Date matched to the itinerary: Purok 24 to Benguet General Hospital, 8:26 am and 1:00 pm.",
+    patient_name: "TALLOY, FLORENDO PONJO",
+    address: "Purok 24",
+    age: "58",
+    sex: "M",
+    place_visited: "Purok 24 BeGH",
+    focus: "Safe Transport",
+    data_text: "08:20 AM – Received a request for transport to and from Purok 24 and BeGH\nScheduled for follow-up",
+    action_text: "Assessed patient, Vital signs taken\nSafe spine boarding performed\nAssisted into Transport vehicle",
+    response_text:
+      "09:05 AM: Safely Transported to BeGH – OPD\n01:30 PM: Fetched from BeGH to Purok 24; safe spine boarding performed; safely arrived @ Purok 24 @ 02:10 PM",
+    history_text: "Stroke patient",
+  },
+  undated({
+    key: "case-06",
+    patient_name: "LEE, WILLIAM",
+    address: "Purok 7",
+    age: "56",
+    sex: "M",
+    place_visited: "Purok 7 BGHMC – ER",
+    focus: "Safe Transport",
+    data_text: "10:00 AM – Received a request for transport from BGHMC – ER to Purok 7",
+    action_text:
+      "Transferred patient into Transport Vehicle\nHooked O2 @ 5lpm via nasal cannula\nSafe spine boarding performed",
+    response_text: "11:00 AM – Safely arrived @ Purok 7",
+    history_text: "",
+  }),
+  {
+    key: "case-07",
+    case_date: "2026-11-04",
+    date_note: "Date matched to the itinerary: Purok 14 L to BGHMC, 2:58 pm.",
+    patient_name: "ALIGAYEN, DAVID",
+    address: "Purok 14L",
+    age: "69",
+    sex: "M",
+    place_visited: "Purok 14L BGHMC – ER",
+    focus: "Safe Transport",
+    data_text:
+      "03:23 PM – Received a request of transport from Purok 14L to BGHMC – ER\nComplaint of body pain\nBloated\nIntact catheter\nVital signs as follows:\n+ BP – 120/80 mmHg\n+ PR – 81 bpm\n+ SpO2 – 97%",
+    action_text:
+      "Assessed patient; vital signs taken\nAssisted patient into transport vehicle\nPositioned patient according to comfort",
+    response_text: "04:10 PM – Safely transported to BGHMC – ER\nEndorsed for further care and management",
+    history_text: "",
+  },
+  undated({
+    key: "case-08",
+    patient_name: "SASAGA, TONY",
+    address: "Purok 14",
+    age: "47",
+    sex: "M",
+    place_visited: "IHDC BeGH – ER",
+    focus: "Safe Transport (Elevated Blood Pressure)",
+    data_text:
+      "11:10 AM – Received a request of transport; referral from IHDC to BeGH\nElevated blood pressure (230/130 mmHg)",
+    action_text:
+      "Assisted patient into transport vehicle\nPositioned patient according to comfort\nSafely transported to BeGH – ER",
+    response_text: "11:50 AM – Endorsed for further care and Management",
+    history_text: "",
+  }),
+  {
+    key: "case-09",
+    case_date: "2026-11-06",
+    date_note: "Date matched to the itinerary: Purok 28 to BGHMC, 8:46 am.",
+    patient_name: "CARIÑO, LEONICIO",
+    address: "Purok 28",
+    age: "75",
+    sex: "M",
+    place_visited: "Purok 28 BGHMC-OPD",
+    focus: "Safe Transport",
+    data_text:
+      "09:05 AM – Received a request of transport from Purok 28 to BGHMC – OPD\nScheduled for check-up\nStroke patient; ambulatory\nVital signs as follows:\n+ BP – 120/80 mmHg",
+    action_text:
+      "Assessed patient\nBP taken prior to transport\nAssisted patient into transport vehicle\nPositioned patient according to comfort",
+    response_text: "09:35 AM – Safely transported to BGHMC – OPD",
+    history_text: "",
+  },
+  undated({
+    key: "case-10",
+    patient_name: "PRAMOSO, LEVEI",
+    address: "Purok 13",
+    age: "7",
+    sex: "M",
+    place_visited: "IHDC BGHMC – ER",
+    focus: "Safe Transport (Referral from IHDC)",
+    data_text:
+      "11:28 AM – Received a request for transport; referral from IHDC to BGHMC – ER\nComplaint of cough and colds\nWorking diagnosis of PCAP C with moderate dehydration",
+    action_text: "Assisted patient into transport vehicle\nPositioned according to comfort",
+    response_text: "12:00 NN – Safely transported to BGHMC – ER\nEndorsed for further care and management",
+    history_text: "",
+  }),
+  undated({
+    key: "case-11",
+    patient_name: "MADRIAGA, BEN S.",
+    address: "Purok 5",
+    age: "49",
+    sex: "M",
+    place_visited: "IHDC BGHMC – ER",
+    focus: "Safe Transport (Referral from IHDC)",
+    data_text:
+      "11:28 AM – Received a request for transport; referral from IHDC to BGHMC – ER\nComplaint of wound laceration",
+    action_text: "Assisted patient into transport vehicle\nPositioned according to comfort",
+    response_text: "12:00 NN – Safely transported to BGHMC – ER\nEndorsed for further care and management",
+    history_text: "",
+  }),
+  {
+    key: "case-12",
+    case_date: "2026-11-08",
+    date_note: "Date matched to the itinerary: IHC to Saint Louis hospital, 11:45 am.",
+    patient_name: "HADUCA, IVY",
+    address: "Purok 20",
+    age: "52",
+    sex: "F",
+    place_visited: "IHDC SLU-SHMC – ER",
+    focus: "Safe Transport (Referral from IHDC)",
+    data_text: "12:00 AM – Received a request for transport, referral from IHDC to SLU-SHMC – ER\nElevated blood pressure\nElevated CBG",
+    action_text: "Assisted patient into transport vehicle\nPositioned according to comfort",
+    response_text: "12:35 PM – Safely transported to SLU-SHMC – ER\nEndorsed for further care and management",
+    history_text: "",
+  },
+  {
+    key: "case-13",
+    case_date: "2026-11-10",
+    date_note: "Date matched to the itinerary note: inject medicine, Purok 18.",
+    patient_name: "DORIA, EFRAIM S.",
+    address: "#46, Add Road Extension",
+    age: "32",
+    sex: "M",
+    place_visited: "Purok 18",
+    focus: "IV Cannulation and Medication Administration",
+    data_text: "08:50 AM – Received a request for medication administration at Purok 18",
+    action_text:
+      "Assessed and selected for cannulation (R arm)\nPrepared all as needed\nPerformed cannulation and medication administration in aseptic technique",
+    response_text: "09:00 AM – Successfully inserted G26 and medication administered",
+    history_text: "Hemophilia B",
+  },
+  undated({
+    key: "case-14",
+    patient_name: "CAADLAWON, JENNILYN",
+    address: "Purok 5",
+    age: "40",
+    sex: "F",
+    place_visited: "IHDC BGHMC – ER (OB)",
+    focus: "Safe Transport (Referral from IHDC)",
+    data_text:
+      "09:10 AM – Received a request of transport of a female 40 y/o patient from IHDC to BGHMC – ER – (OB)\nElevated blood pressure (180/110 mmHg – 194/119 mmHg)\nPrimagravida – 26 weeks",
+    action_text: "Assisted patient into transport vehicle\nPositioned according to comfort",
+    response_text: "09:35 AM – Safely transported patient to BGHMC – ER – OB\nEndorsed for further care and management",
+    history_text: "",
+  }),
+  undated({
+    key: "case-15",
+    patient_name: "SUMAKIAB, JULY",
+    address: "Purok 21",
+    age: "12",
+    sex: "F",
+    place_visited: "IHDC BGHMC – ER",
+    focus: "Safe Transport (Referral from IHDC)",
+    data_text:
+      "01:10 PM – Received a request of transport of a female 12 y/o patient from IHDC to BGHMC – ER\nComplaints of shortness of breath",
+    action_text: "Assisted patient into transport vehicle\nPositioned according to comfort",
+    response_text: "01:40 PM – Safely transported patient to BGHMC – ER\nEndorsed for further care and management",
+    history_text: "",
+  }),
+  undated({
+    key: "case-16",
+    patient_name: "GUISAEN, JUSTINE CARL",
+    address: "Purok 24",
+    age: "12",
+    sex: "M",
+    place_visited: "Purok 24",
+    focus: "MVA",
+    data_text:
+      "06:50 PM – Received a report regarding MVA at Purok 24\nVital signs as follows:\n+ BP – 100/80 mmHg\n+ PR – 78 bpm\n+ SpO2 – 96%\nAbrasion on L & R foot and L waist",
+    action_text: "Assessed the patient LOC\nVital signs taken",
+    response_text: "07:10 PM – Transported to hospital via private car",
+    history_text: "",
+  }),
+  {
+    key: "case-17",
+    case_date: "2026-11-16",
+    date_note: "Date taken from the undated 6:30 pm Purok 15 trip listed just before November 17.",
+    patient_name: "VILORIA, DIONISIO",
+    address: "#38, Agro",
+    age: "49",
+    sex: "M",
+    place_visited: "Purok 15",
+    focus: "Epistaxis",
+    data_text:
+      "06:30 PM – Received a report regarding a 49 y/o male patient having a heavy epistaxis\nBP – 200/120 mmHg",
+    action_text:
+      "Assessed patient, BP taken\nAssisted into the transport vehicle\nInstructed patient to apply pressure to the nose soft spot and not to lean back",
+    response_text: "07:05 PM – Safely transported to BGHMC for further care and management",
+    history_text: "Hx: anterior epistaxis, active mucositis - BGHMC",
+  },
+  undated({
+    key: "case-18",
+    patient_name: "AMBAYANG, MITCH OLARTE",
+    address: "Purok 7",
+    age: "9",
+    sex: "F",
+    place_visited: "IHDC BGHMC – ER",
+    focus: "Safe Transport (Referral from IHDC)",
+    data_text:
+      "11:32 AM – Received a request of transport of a female 9 y/o patient from IHDC to BGHMC – ER\nFever, Cough\nRashes, Gum bleeding",
+    action_text: "Assisted patient into transport vehicle\nPositioned patient according to comfort",
+    response_text: "11:58 AM – Safely transported patient to BGHMC – ER\nEndorsed for further care and management",
+    history_text: "",
+  }),
+  {
+    key: "case-19",
+    case_date: "2026-11-17",
+    date_note: "Date matched to the itinerary: Purok 18 to BGHMC, 1:48 pm.",
+    patient_name: "ALBA, ROSALINDA",
+    address: "Purok 18",
+    age: "59",
+    sex: "F",
+    place_visited: "Purok 18 BGHMC – ER",
+    focus: "Chest Pain",
+    data_text:
+      "02:26 PM – Received a report regarding a 59 y/o female patient with complaint of chest pain\nBP – 120/80 mmHg",
+    action_text: "Assessed patient, BP taken before transport\nAssisted Pt. into the transport vehicle\nPositioned according to comfort",
+    response_text: "02:55 PM – Safely transported to BGHMC – ER\nEndorsed for further care and management",
+    history_text: "Hx: CKD stage 3 and Heart Failure",
+  },
+  undated({
+    key: "case-20",
+    patient_name: "RIMANDO, JEHARAH",
+    address: "Purok 17",
+    age: "13",
+    sex: "F",
+    place_visited: "Purok 15 BGHMC – ER",
+    focus: "Faint",
+    data_text:
+      "04:00 PM – Received a call from command center via landline regarding a 13 y/o female patient who claimed to faint\nVital signs as follows:\n+ PR – 84 bpm\n+ SpO2 – 89%\nVomits, disoriented",
+    action_text: "Assessed patient into transport vehicle\nAssisted to high fowler's position",
+    response_text: "04:30 PM – Safely endorsed to BGHMC – ER\nEndorsed for further care and management",
+    history_text: "",
+  }),
+];
+
+export const BP_SEEDS: [string, "M" | "F", string, string, "N" | "BN" | "AN"][] = [
+  ["43", "F", "150", "80", "AN"],
+  ["42", "F", "150", "90", "AN"],
+  ["65", "F", "120", "90", "AN"],
+  ["57", "F", "140", "70", "AN"],
+  ["71", "F", "110", "60", "N"],
+  ["66", "F", "140", "60", "AN"],
+  ["62", "F", "110", "80", "N"],
+  ["47", "F", "150", "70", "AN"],
+  ["49", "F", "110", "60", "N"],
+  ["66", "F", "110", "80", "N"],
+  ["71", "F", "130", "80", "AN"],
+  ["53", "F", "110", "80", "N"],
+  ["55", "F", "120", "90", "AN"],
+  ["53", "F", "90", "60", "N"],
+  ["55", "F", "90", "90", "N"],
+  ["65", "F", "100", "70", "N"],
+  ["62", "F", "150", "70", "AN"],
+  ["47", "F", "150", "70", "AN"],
+  ["55", "F", "150", "90", "AN"],
+  ["49", "M", "150", "60", "AN"],
+  ["59", "M", "110", "80", "N"],
+  ["59", "F", "130", "90", "AN"],
+  ["54", "F", "100", "80", "N"],
+  ["54", "M", "90", "90", "N"],
+  ["64", "F", "120", "60", "N"],
+  ["64", "M", "90", "90", "N"],
+  ["52", "F", "100", "90", "N"],
+  ["43", "F", "150", "80", "AN"],
+  ["42", "F", "150", "90", "AN"],
+  ["65", "F", "120", "90", "N"],
+  ["57", "F", "140", "70", "AN"],
+  ["71", "F", "110", "60", "N"],
+  ["66", "F", "140", "60", "AN"],
+  ["62", "F", "110", "80", "N"],
+  ["47", "F", "150", "70", "AN"],
+  ["49", "F", "110", "60", "N"],
+];
+
+export const SUGAR_SEEDS: [string, "M" | "F", string][] = [
+  ["54", "F", "134"],
+  ["69", "F", "115"],
+  ["45", "F", "104"],
+  ["60", "M", "139"],
+  ["43", "F", "147"],
+  ["61", "F", "130"],
+  ["68", "F", "142"],
+  ["58", "M", "138"],
+  ["44", "F", "130"],
+  ["70", "F", "106"],
+  ["69", "F", "112"],
+  ["68", "F", "113"],
+  ["50", "F", "134"],
+  ["59", "F", "141"],
+  ["44", "F", "108"],
+  ["68", "F", "117"],
+  ["68", "F", "116"],
+  ["51", "F", "118"],
+  ["36", "F", "106"],
+  ["51", "M", "103"],
+];
+
+export const TRIP_SEEDS: [string, string, string, string, string][] = [
+  ["2026-10-24", "Barangay hall to Purok 14 to BGHMC", "8:30 am", "IBERT", "Transported patient"],
+  ["2026-10-29", "Barangay Hall to Purok 7 to BGHMC", "7:37 am", "IBERT", "Transported patient"],
+  ["2026-10-29", "Barangay hall to BGHMC", "4:16 pm", "IBERT", "Fetched patient"],
+  ["2026-10-30", "Barangay hall to IHC to Purok 27", "8:30 am", "IBERT", "Transported IHC staff"],
+  ["2026-11-01", "Barangay Hall to Purok 4", "8:00 am", "IBERT/IBPAT", "Oplan kaluluwa"],
+  ["2026-11-01", "Barangay hall to Purok 22", "11:00 am", "IBERT", "Fetched foods"],
+  ["2026-11-02", "Barangay Hall to Purok 4", "8:00 am", "IBERT/IBPAT", "Oplan kaluluwa"],
+  ["2026-11-03", "Barangay hall to Purok 24 to Benguet Gen. hospital", "8:26 am", "IBERT", "Transported patient and fetched patient from BGHMC"],
+  ["2026-11-03", "Barangay hall to Benguet Gen. to Purok 24", "1:00 pm", "IBERT", "Fetched patient"],
+  ["2026-11-04", "Barangay hall to Purok 14 L to BGHMC", "2:58 pm", "IBERT", "Transported patient"],
+  ["2026-11-05", "Barangay hall to Purok 17", "8:45 am", "IBERT", "Assisted earthquake drill"],
+  ["2026-11-06", "Barangay hall to Purok 28 to BGHMC", "8:46 am", "IBERT", "Transported patient"],
+  ["2026-11-08", "Barangay hall to IHC to Saint Luis hospital", "11:45 am", "IBERT", "Transported patient"],
+  ["2026-11-10", "Barangay hall to Purok 27 to Purok 18 to IHC to BGHMC", "8:30 pm", "IBERT", "Transported IHC staff and inject medicine and transported patient"],
+  ["2026-11-11", "Barangay hall to IHC to BGHMC", "12:57 pm", "IBERT", "Transported patient"],
+  ["2026-11-12", "Barangay hall to Purok 2", "7:37 pm", "IBERT/IBPAT", "Assisted motor incident"],
+  ["2026-11-13", "Barangay hall to Purok 22", "1:08 pm", "IBPAT", "Transported IBPAT"],
+  ["2026-11-13", "Barangay hall to Quezon hill high school", "1:30 pm", "IBERT", "Assisted earthquake drill"],
+  ["2026-11-16", "Barangay hall to Purok 15 to BGHMC", "6:30 pm", "IBERT", "Transported patient"],
+  ["2026-11-17", "Barangay hall to Purok 2 to BGHMC", "7:35 am", "IBERT/IBPAT", "Transported patient"],
+  ["2026-11-17", "Barangay hall to BGHMC to Purok 2 to IHC to BGHMC", "10:20 am", "IBERT/IBPAT", "Fetched patient and transported patient"],
+  ["2026-11-17", "Barangay hall to Purok 18 to BGHMC", "1:48 pm", "IBERT", "Transported patient"],
+  ["2026-11-18", "Barangay hall to Caltex to BGHMC", "10:38 am", "IBERT", "Refueled and fetched patient"],
+  ["2026-11-18", "Barangay hall to Purok 17, 14 to BGHMC", "3:14 pm", "CSWD", "Transported CSWD"],
+  ["2026-11-19", "Barangay hall to IHC to Purok 27", "8:30 am", "IHC staff", "Transported IHC staff"],
+  ["2026-11-19", "Barangay hall to Purok 15", "10:05 am", "Senior citizens", "Transported senior citizen"],
+  ["2026-11-19", "Barangay hall to Purok 5 to City Hall to Good taste restaurant", "10:20 am", "IBERT", "Signed papers and fetched meal for seminars attendees"],
+  ["2026-11-21", "Barangay hall to Purok 20 to CHDG", "12:05 am", "IBPAT", "Transported patient"],
+  ["2026-11-22", "Barangay hall to Purok 13", "5:19 pm", "IBPAT", "Fetched patient"],
+  ["2026-11-23", "Barangay hall to Purok 20 to BGHMC", "5:03 pm", "IBERT", "Transported patient"],
+  ["2026-11-23", "Barangay hall to CHDG", "8:00 pm", "IBPAT", "Fetched patient"],
+];
+
+export const ACTIVITY_SEEDS: [string, string, string, string][] = [
+  [
+    "act-drill",
+    "2026-11-05",
+    "9:00 A.M.",
+    "On November 5, 2026, at 9:00 A.M., Barangay Irisan conducted its Fourth Quarter Nationwide Simultaneous Earthquake Drill (NSED 2026) with IBERT across the Irisan Barangay Hall, Irisan Elementary School, and Baguio City National Science High School involving 1,966 total participants to boost earthquake awareness, preparedness, response capabilities, and disaster hazard identification.",
+  ],
+  ["act-plan", FILED, "", "Conducted Irisan Barangay Contingency Planning."],
+];
+
+export const DOC_SEEDS: [string, string, string][] = [
+  ["doc-01", FILED, "IBERT fetched cadaver at BGHMC and transported to La Paz Funeral Homes"],
+  ["doc-02", FILED, "IBERT assisted patient at Nagulian road, slipped motorcycle"],
+  ["doc-03", "2026-11-03", "IBERT fetched and ferried patient, Benguet General Hospital to Purok 24"],
+  ["doc-04", "2026-10-29", "IBERT assisted patient and transported to BGHMC for chemotherapy"],
+  ["doc-05", "2026-11-03", "IBERT transported patient to Benguet General Hospital"],
+  ["doc-06", FILED, "IBERT fetched patient at BGHMC and transported to Purok 7"],
+  ["doc-07", "2026-11-04", "IBERT assisted patient at Purok 14L and transported to BGHMC for further management"],
+  [
+    "doc-08",
+    "2026-11-05",
+    "IBERT participated in the 4th Quarter Earthquake Drill at Irisan Barangay Hall, Irisan Elementary School, and Baguio City National Science High School",
+  ],
+  ["doc-09", FILED, "IHC referral transported to BGHMC"],
+  ["doc-10", "2026-11-10", "IBERT infused medicine at Purok 18, endorsed by IHC"],
+  ["doc-11", FILED, "IHC referral transported to BGH OB-GYNE"],
+  ["doc-12", FILED, "IBERT assisted MVA and transported to BGHMC for further management"],
+  ["doc-13", FILED, "IBERT assisted patient and transported to BGHMC for further management"],
+  ["doc-14", "2026-11-17", "IBERT assisted patient at Purok 18 and transported to BGHMC"],
+  ["doc-15", "2026-11-16", "IBERT assisted patient at Purok 15 and transported to BGHMC"],
+];
